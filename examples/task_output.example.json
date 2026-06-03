@@ -1,0 +1,33 @@
+{
+  "summary": "Weekly CRM update for the week of 2026-06-02. 2 deals advanced, 1 new lead added.",
+  "summary_item_name": "Weekly Summary",
+  "items": [
+    {
+      "name": "Acme Corp",
+      "group": "topics",
+      "columns": {
+        "status": { "label": "Working on it" },
+        "deal_value": 25000,
+        "last_contact": { "date": "2026-06-02" },
+        "owner_email": { "email": "rep@example.com", "text": "Sales Rep" }
+      },
+      "update": "Call on Mon went well. Sending revised proposal Wednesday; decision expected end of month."
+    },
+    {
+      "name": "Globex LLC",
+      "item_id": 987654321,
+      "columns": {
+        "status": { "label": "Done" },
+        "deal_value": 12000
+      },
+      "update": "Contract signed. Moving to onboarding."
+    },
+    {
+      "name": "Initech (new lead)",
+      "columns": {
+        "status": { "label": "New Lead" }
+      },
+      "update": "Inbound from website. Qualify on next call."
+    }
+  ]
+}

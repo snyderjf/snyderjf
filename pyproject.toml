@@ -1,0 +1,16 @@
+[project]
+name = "monday-crm-connector"
+version = "0.1.0"
+description = "Push the output of a scheduled Claude task into a monday.com CRM board."
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31,<3"]
+
+[project.scripts]
+monday-crm = "monday_crm.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools]
+packages = ["monday_crm"]
