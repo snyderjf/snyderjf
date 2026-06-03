@@ -152,6 +152,26 @@ def test_update_with_no_columns_is_skipped():
     assert "change_multiple_column_values" not in " ".join(client.queries())
 
 
+def test_column_map_translates_friendly_names_to_ids():
+    client = FakeClient(existing_items=[{"id": 5, "name": "Jane Calabrese"}])
+    config = make_config(column_map={"firm": "text", "status": "status1"})
+    connector = CRMConnector(client, config)
+    connector.sync({"items": [
+        {"name": "Jane Calabrese", "columns": {
+            "firm": "Calabrese & Wood",        # mapped -> text
+            "status": {"label": "Contacted"},  # mapped -> status1
+            "date4": {"date": "2026-06-02"},   # unmapped -> passed through
+        }}
+    ]})
+    change = next(v for q, v in client.calls if "change_multiple_column_values" in q)
+    vals = json.loads(change["vals"])
+    assert vals == {
+        "text": "Calabrese & Wood",
+        "status1": {"label": "Contacted"},
+        "date4": {"date": "2026-06-02"},
+    }
+
+
 def test_sync_file_reads_json(tmp_path):
     path = tmp_path / "out.json"
     path.write_text(json.dumps({"items": [

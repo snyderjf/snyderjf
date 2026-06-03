@@ -1,33 +1,42 @@
 {
-  "summary": "Weekly CRM update for the week of 2026-06-02. 2 deals advanced, 1 new lead added.",
+  "summary": "NJ attorney BD outreach — week of 2026-06-02. 3 attorneys contacted, 1 reply, 1 meeting booked.",
   "summary_item_name": "Weekly Summary",
   "items": [
     {
-      "name": "Acme Corp",
+      "name": "Jane R. Calabrese",
       "group": "topics",
       "columns": {
-        "status": { "label": "Working on it" },
-        "deal_value": 25000,
+        "firm": "Calabrese & Wood LLP",
+        "practice_area": { "label": "Commercial Litigation" },
+        "email": { "email": "jcalabrese@example.com", "text": "Jane Calabrese" },
+        "phone": "+1 973-555-0142",
+        "city": "Newark, NJ",
+        "status": { "label": "Contacted" },
         "last_contact": { "date": "2026-06-02" },
-        "owner_email": { "email": "rep@example.com", "text": "Sales Rep" }
+        "source": "NJ Bar directory"
       },
-      "update": "Call on Mon went well. Sending revised proposal Wednesday; decision expected end of month."
+      "update": "Sent intro email re: co-counsel referrals. No reply yet; follow up Thursday."
     },
     {
-      "name": "Globex LLC",
+      "name": "Marcus T. Devlin",
       "item_id": 987654321,
       "columns": {
-        "status": { "label": "Done" },
-        "deal_value": 12000
+        "status": { "label": "Replied" },
+        "last_contact": { "date": "2026-06-03" }
       },
-      "update": "Contract signed. Moving to onboarding."
+      "update": "Replied — interested. Booking intro call for next week."
     },
     {
-      "name": "Initech (new lead)",
+      "name": "Priya N. Shah",
       "columns": {
-        "status": { "label": "New Lead" }
+        "firm": "Shah Employment Law",
+        "practice_area": { "label": "Employment" },
+        "email": { "email": "pshah@example.com", "text": "Priya Shah" },
+        "city": "Jersey City, NJ",
+        "status": { "label": "New Lead" },
+        "source": "Referral — M. Devlin"
       },
-      "update": "Inbound from website. Qualify on next call."
+      "update": "New lead from Devlin referral. Qualify before outreach."
     }
   ]
 }

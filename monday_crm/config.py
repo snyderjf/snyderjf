@@ -6,8 +6,10 @@ in CI, and inside a scheduled Claude Code session without code changes.
 
 from __future__ import annotations
 
+import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from pathlib import Path
 
 # monday.com pins breaking changes behind a dated API version. Keep this in one
 # place so upgrading the API contract is a one-line change.
@@ -30,6 +32,9 @@ class Config:
         api_version: Dated monday.com API version header.
         default_group_id: Group new items land in when none is specified.
         match_case_insensitive: Match existing items by name ignoring case.
+        column_map: Friendly field name -> monday.com column ID. Lets the task
+            emit human-readable keys (e.g. "firm") that are translated to the
+            board's column IDs (e.g. "text8") at sync time.
         dry_run: When true, resolve/plan changes but send no mutations.
     """
 
@@ -39,6 +44,7 @@ class Config:
     api_version: str = DEFAULT_API_VERSION
     default_group_id: str | None = None
     match_case_insensitive: bool = True
+    column_map: dict[str, str] = field(default_factory=dict)
     dry_run: bool = False
 
 
@@ -50,6 +56,35 @@ def _require(name: str) -> str:
             "See .env.example for the full list."
         )
     return value
+
+
+def _load_column_map() -> dict[str, str]:
+    """Load the friendly-name -> column-ID map.
+
+    ``MONDAY_COLUMN_MAP`` holds inline JSON; ``MONDAY_COLUMN_MAP_FILE`` points to
+    a JSON file. Inline takes precedence. Missing/empty is fine (no mapping).
+    """
+    inline = os.environ.get("MONDAY_COLUMN_MAP", "").strip()
+    path = os.environ.get("MONDAY_COLUMN_MAP_FILE", "").strip()
+    raw: str | None = None
+    if inline:
+        raw = inline
+    elif path:
+        try:
+            raw = Path(path).read_text(encoding="utf-8")
+        except OSError as exc:
+            raise ConfigError(f"Cannot read MONDAY_COLUMN_MAP_FILE {path!r}: {exc}") from exc
+    if not raw:
+        return {}
+    try:
+        parsed = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ConfigError(f"MONDAY_COLUMN_MAP is not valid JSON: {exc}") from exc
+    if not isinstance(parsed, dict) or not all(
+        isinstance(k, str) and isinstance(v, str) for k, v in parsed.items()
+    ):
+        raise ConfigError("MONDAY_COLUMN_MAP must be a JSON object of string->string.")
+    return parsed
 
 
 def load_config(*, dry_run: bool = False) -> Config:
@@ -81,5 +116,6 @@ def load_config(*, dry_run: bool = False) -> Config:
         default_group_id=(os.environ.get("MONDAY_DEFAULT_GROUP_ID") or "").strip()
         or None,
         match_case_insensitive=case_insensitive,
+        column_map=_load_column_map(),
         dry_run=dry_run,
     )

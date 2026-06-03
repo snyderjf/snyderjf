@@ -113,7 +113,7 @@ class CRMConnector:
             return ItemResult(name="", item_id=None, action="failed",
                               error="item is missing required 'name'")
 
-        columns = _coerce_column_values(raw.get("columns") or {})
+        columns = _coerce_column_values(self._map_columns(raw.get("columns") or {}))
         group_id = raw.get("group") or self._config.default_group_id
         update_body = raw.get("update")
 
@@ -134,6 +134,17 @@ class CRMConnector:
         except Exception as exc:  # noqa: BLE001 - surface per-item, keep going
             logger.exception("Failed to sync item %r", name)
             return ItemResult(name=name, item_id=None, action="failed", error=str(exc))
+
+    def _map_columns(self, columns: dict[str, Any]) -> dict[str, Any]:
+        """Translate friendly field names to monday.com column IDs.
+
+        Keys present in ``config.column_map`` are translated; unknown keys are
+        passed through unchanged (assumed to already be column IDs).
+        """
+        column_map = self._config.column_map
+        if not column_map:
+            return columns
+        return {column_map.get(key, key): value for key, value in columns.items()}
 
     def _update_item(self, item_id: int, columns: dict[str, Any]) -> str:
         if not columns:

@@ -1,0 +1,11 @@
+{
+  "_comment": "Maps the friendly field names your task emits to the actual monday.com column IDs on your board. Replace the right-hand values with your board's real column IDs (board > column menu > Settings > shows the ID, or run `python -m monday_crm.cli ping` and inspect the board). Friendly keys not listed here are passed through unchanged, so you can also emit raw column IDs directly.",
+  "firm": "text",
+  "practice_area": "status",
+  "email": "email",
+  "phone": "phone",
+  "city": "text1",
+  "status": "status1",
+  "last_contact": "date",
+  "source": "text2"
+}
